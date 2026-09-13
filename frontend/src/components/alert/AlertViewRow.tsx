@@ -17,7 +17,7 @@ export default function AlertViewRow({
   const { bindClick, ...longPressListeners } = useLongPress(
     () => handleSelection(isSelected, item),
     {
-      ms: 300,
+      ms: 500,
     },
   );
 

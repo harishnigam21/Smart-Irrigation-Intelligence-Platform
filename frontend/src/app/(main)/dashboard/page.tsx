@@ -13,10 +13,7 @@ export const VALID_SOIL_TYPES = [
   "peaty & marshy soil",
 ] as const;
 export type soilType = (typeof VALID_SOIL_TYPES)[number];
-const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export default async function Dashboard() {
-  await delay(1000);
-
   return (
     <>
       {/* summary slider */}

@@ -263,7 +263,11 @@ const FarmVisual: React.FC<FarmVisualProps> = ({
               key={device.id || `device-${index}`}
               transform={`translate(${x}, ${y})`}
               onClick={() => {
-                router.push(`/device/view?v=${device.id}`);
+                window.open(
+                  `/device/view?v=${device.id}`,
+                  "_blank",
+                  "noopener,noreferrer",
+                );
               }}
             >
               {device.status == "error" && (
@@ -347,6 +351,7 @@ const FarmVisual: React.FC<FarmVisualProps> = ({
       <div className="absolute top-2 right-2 flex flex-col items-center gap-2">
         <Focus
           onClick={toggleMagnifier}
+          style={{ animationDuration: "0.5s" }}
           className={` text-3xl cursor-pointer ${focus ? "animate-pulse text-orange-500" : "text-yellow-300 animate-none"} transition-all`}
         >
           <title>Magnifier</title>
@@ -366,9 +371,11 @@ const FarmVisual: React.FC<FarmVisualProps> = ({
       </div>
       <div
         ref={containerRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="relative cursor-crosshair"
+        onPointerMove={handleMouseMove}
+        onPointerLeave={handleMouseLeave}
+        onPointerDown={handleMouseMove}
+        onPointerUp={handleMouseLeave}
+        className="relative cursor-crosshair touch-none"
       >
         <div ref={targetContentRef}>{getWholeCompo()}</div>
       </div>
